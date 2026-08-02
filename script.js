@@ -13,78 +13,89 @@ if (choice === 1) {
 
 };
 
-const rockChoice = document.querySelector('#rock_choice');
-const paperChoice = document.querySelector('#paper_choice');
-const scissorsChoice = document.querySelector('#scissors_choice'); 
-
-
 let humanScore = 0;
 let computerScore = 0;
 
 function playGame() { 
 
-let rounds = 4;
-for (rounds; rounds > 0; rounds--) {
+let rounds = 0;
 
 function playRound(humanChoice, computerChoice) {
+
+    const result = document.querySelector('#result');
 
     if ((humanChoice === "Rock" && computerChoice === "Scissors") || (humanChoice === "Paper" && computerChoice === "Rock") ||
      (humanChoice === "Scissors" && computerChoice === "Paper")) {
         humanScore++;
-        console.log(`
+        rounds++;
+        result.innerHTML = `
             You win!
-            Your choice ${humanChoice}.
-            Computer choice ${computerChoice}.
+            Your choice: ${humanChoice}.
+            Computer choice: ${computerChoice}.
             Human Score: ${humanScore}.
             Computer Score: ${computerScore}.
-            Rounds left: ${rounds}.
-            `)
+            Rounds played: ${rounds}.
+            `;
      } else if ((humanChoice === "Scissors" && computerChoice === "Rock") || (humanChoice === "Rock" && computerChoice === "Paper") ||
      (humanChoice === "Paper" && computerChoice === "Scissors")) {
         computerScore++;
-        console.log(`
+        rounds++;
+        result.innerHTML = `
             You lost!
-            Your choice ${humanChoice}.
-            Computer choice ${computerChoice}.
+            Your choice: ${humanChoice}.
+            Computer choice: ${computerChoice}.
             Human Score: ${humanScore}.
             Computer Score: ${computerScore}.
-            Rounds left: ${rounds}.
-            `)
+            Rounds played: ${rounds}.
+            `;
      } else if ((humanChoice === "Scissors" && computerChoice === "Scissors") || (humanChoice === "Rock" && computerChoice === "Rock") || 
      (humanChoice === "Paper" && computerChoice === "Paper")) {
-        console.log(`
+        rounds++,
+        result.innerHTML = `
             It's a draw!
-            Your choice ${humanChoice}.
-            Computer choice ${computerChoice}.
+            Your choice: ${humanChoice}.
+            Computer choice: ${computerChoice}.
             Human Score: ${humanScore}.
             Computer Score: ${computerScore}.
-            Rounds left: ${rounds}.
-            `)
+            Rounds played: ${rounds}.
+            `;
              };
-        };
 
-     //const buttons = document.querySelectorAll("button");
+             const finalResult = document.querySelector('#final-result')
 
-     //  });
-        // const buttons = document.querySelectorAll("button");
-
-      /*  buttons.forEach(button => {
-            button.addEventListener("click", playRound(humanSelection, computerSelection));
-        });
-
-      if (rounds === 0 && humanScore > computerScore) {
-            console.log("Congratulations! You won the game!");
-        } else if (rounds === 0 && humanScore < computerScore) {
-            console.log("You lost the game! Reload the page and try again.");
-        } else if (rounds === 0 && humanScore === computerScore) {
-            console.log("It's a tie!");
-        }; */
-        function getComputerSelection () {
-          return getComputerChoice();
-        };
+             if (humanScore === 5) {
+            finalResult.innerHTML = `
+            <br>
+            Congratulations! You won the game! 
+            Your choice: ${humanChoice}.
+            Computer choice: ${computerChoice}.
+            Human final Score: ${humanScore}.
+            Computer final Score: ${computerScore}.
+            Rounds played: ${rounds}.
+            <br>
+            `;
+            return;
+        } else if (computerScore === 5) {
+            finalResult.innerHTML = ` 
+            <br>
+            You lost the game! Reload the page and try again.
+            Your choice: ${humanChoice}.
+            Computer choice: ${computerChoice}.
+            Human final Score: ${humanScore}.
+            Computer final Score: ${computerScore}.
+            Rounds played: ${rounds}.
+            <br>
+            `;
+            return;
+        }
     };
 
-      // buttons.forEach(button => {
+        function getComputerSelection () {
+        return getComputerChoice();
+        };
+        const rockChoice = document.querySelector('#rock_choice');
+        const paperChoice = document.querySelector('#paper_choice');
+        const scissorsChoice = document.querySelector('#scissors_choice'); 
 
         rockChoice.addEventListener("click", () => {
              playRound("Rock", getComputerSelection());
@@ -95,7 +106,7 @@ function playRound(humanChoice, computerChoice) {
 
         scissorsChoice.addEventListener("click", () => { 
             playRound("Scissors", getComputerSelection()); 
-        });
+        }); 
 }; 
 
 playGame();
